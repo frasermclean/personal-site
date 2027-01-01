@@ -90,7 +90,19 @@ export default defineConfig({
     },
     ssr: {
       optimizeDeps: {
-        include: ['@astrojs/preact/server.js', 'preact', 'preact/hooks', 'preact/compat', 'preact/compat/client']
+        // Pre-bundle up front: a dependency discovered mid-request reloads the server and can break that render
+        include: [
+          '@astrojs/preact/server.js',
+          'preact',
+          'preact/hooks',
+          'preact/compat',
+          'preact/compat/client',
+          'embla-carousel',
+          'preact/devtools',
+          'preact/jsx-dev-runtime',
+          'resend',
+          'tailwind-variants'
+        ]
       }
     }
   }
