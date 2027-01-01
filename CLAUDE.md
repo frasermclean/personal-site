@@ -23,7 +23,7 @@ pnpm db:migrate:remote      # apply migrations to the remote D1 database
 There is no separate lint script; formatting is via Prettier (`.prettierrc`, includes `prettier-plugin-astro` and
 `prettier-plugin-tailwindcss`). Run `pnpm exec prettier --write .` if needed.
 
-Node >=22 is required (see `engines`/`volta` in `package.json`).
+Node >=22.23.4 is required (see `engines`/`volta` in `package.json`).
 
 ### Local environment
 

@@ -2,7 +2,7 @@
 
 ## Development Setup
 
-- Node >=22 is required (see `engines`/`volta` in `package.json`)
+- Node >=22.23.4 is required (see `engines`/`volta` in `package.json`)
 - Requires a `.env` file at the repo root with all environment variables (see `README.md`)
 - Run `pnpm db:migrate` after pulling new files from `migrations/` to apply database schema changes
 - The local D1 database lives under `.wrangler/state/v3/d1`
