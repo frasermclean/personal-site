@@ -34,6 +34,14 @@ GITHUB_CLIENT_ID="xxx"
 GITHUB_CLIENT_SECRET="xxx"
 ```
 
+`pnpm dev` uses these values. `pnpm build` uses the production values of the non-secret variables from
+`cloudflare.config.ts`, so to preview a build with your local values, build it in development mode:
+
+```sh
+pnpm build --mode development
+pnpm preview
+```
+
 ### Database Setup
 
 The site uses a Cloudflare D1 database. On a new development machine, apply the migrations to create the local
@@ -43,5 +51,16 @@ database and its schema:
 pnpm db:migrate
 ```
 
-This creates the local D1 database under `.wrangler/state/v3/d1` and applies all migrations from the `migrations/`
+This creates the local D1 database under `.cloudflare/state/v3/d1` and applies all migrations from the `migrations/`
 directory. Re-run this command whenever a new migration is added.
+
+## Deployment
+
+Cloudflare Workers Builds deploys the site from GitHub. The Worker is configured in `cloudflare.config.ts`, but the build
+commands are set in the Cloudflare dashboard, under the Worker's **Settings** > **Build**:
+
+| Setting                                 | Command                                     |
+| --------------------------------------- | ------------------------------------------- |
+| Build command                           | `pnpm build`                                |
+| Deploy command                          | `npx cf deploy --prebuilt`                  |
+| Preview (non-production branch) command | `npx cf workers versions create --prebuilt` |
