@@ -26,7 +26,7 @@ pnpm db:migrate             # apply migrations/*.sql to the local D1 database
 pnpm db:migrate:remote      # apply migrations to the remote D1 database
 ```
 
-There is no separate lint script; formatting is via Prettier (`.prettierrc`, includes `prettier-plugin-astro` and `prettier-plugin-tailwindcss`). Run `pnpm exec prettier --write .` if needed.
+There is no separate lint script; formatting is via Prettier (`.prettierrc`, includes `prettier-plugin-astro` and `prettier-plugin-tailwindcss`). Run `pnpm exec prettier --write .` if needed. Commit large reformats separately and add the commit hash to `.git-blame-ignore-revs`: post "updated" dates come from git history, and commits listed there are skipped. Merge such branches with a merge commit, since squashing or rebasing changes the hash.
 
 ## Architecture Notes
 
