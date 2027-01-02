@@ -41,10 +41,35 @@ export const getUpdatedDate = (log: string, ignoreRevs: string): string => {
   return date;
 };
 
+let hasFullHistory: boolean | undefined;
+
+/**
+ * Cloudflare builds from a shallow clone, where git attributes every file to the newest commit.
+ * Fetches the missing history if needed, and returns whether commit dates can be trusted.
+ */
+const ensureFullHistory = (): boolean => {
+  if (hasFullHistory === undefined) {
+    const isShallow = () => execSync('git rev-parse --is-shallow-repository').toString().trim() === 'true';
+    if (isShallow()) {
+      try {
+        execSync('git fetch --unshallow --quiet', { timeout: 60_000 });
+      } catch (error) {
+        console.warn('Could not fetch full git history, so posts will not show an updated date.', error);
+      }
+    }
+    hasFullHistory = !isShallow();
+  }
+  return hasFullHistory;
+};
+
 export const gitUpdatedDate: Plugin<[], Root> = () => {
   // Formatting-only commits shouldn't make a post look updated
   const ignoreRevs = existsSync(IGNORE_REVS_FILE) ? readFileSync(IGNORE_REVS_FILE, 'utf8') : '';
   return (_, file) => {
+    if (!ensureFullHistory()) {
+      return;
+    }
+
     const astroFile = file as AstroVFile;
     const filePath = astroFile.history[0];
     const log = execSync(`git log --pretty="format:%H %cI" "${filePath}"`).toString();
