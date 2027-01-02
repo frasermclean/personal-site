@@ -41,20 +41,18 @@ const tocHeadings = [...headings, ...additionalLinks];
   <Card class="card max-h-[calc(80vh-12rem)] overflow-y-auto px-8 py-4">
     <nav>
       <ul class="space-y-2">
-        {
-          tocHeadings.map((heading) => (
-            <li class={`relative depth-${heading.depth}`}>
-              <Link
-                href={`#${heading.slug}`}
-                class="hover:text-accent hover:underline"
-                data-umami-event="toc-link-click"
-                data-umami-event-slug={heading.slug}
-              >
-                {heading.text}
-              </Link>
-            </li>
-          ))
-        }
+        {tocHeadings.map((heading) => (
+          <li class={`relative depth-${heading.depth}`}>
+            <Link
+              href={`#${heading.slug}`}
+              class="hover:text-accent hover:underline"
+              data-umami-event="toc-link-click"
+              data-umami-event-slug={heading.slug}
+            >
+              {heading.text}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   </Card>

@@ -104,6 +104,7 @@ networks:
 Additional labels and network configurations are added to route traffic through Traefik, and the port mappings are ommitted since the services will be accessed through the reverse proxy.
 
 #### Deploying with Overrides
+
 In order to use the production configuration, I can specify the override file when running the compose command:
 
 ```bash

@@ -29,18 +29,16 @@ const { class: className } = Astro.props;
 ---
 
 <nav class={className}>
-  {
-    links.map(({ href, text, Icon }) => (
-      <Link
-        href={href}
-        class:list={[
-          'rounded-lg px-3 py-2 text-lg transition-colors hover:bg-accent/80 hover:text-neutral-50',
-          { 'text-accent': isActive(href) }
-        ]}
-      >
-        <Icon width={22} height={22} class="mr-1 mb-1 hidden lg:inline-block" stroke-width={1.25} />
-        {text}
-      </Link>
-    ))
-  }
+  {links.map(({ href, text, Icon }) => (
+    <Link
+      href={href}
+      class:list={[
+        'rounded-lg px-3 py-2 text-lg transition-colors hover:bg-accent/80 hover:text-neutral-50',
+        { 'text-accent': isActive(href) }
+      ]}
+    >
+      <Icon width={22} height={22} class="mr-1 mb-1 hidden lg:inline-block" stroke-width={1.25} />
+      {text}
+    </Link>
+  ))}
 </nav>

@@ -48,7 +48,7 @@ public record Person(string Name, int Age)
 
 This code creates a list of `Person` records, each with a `Guid` property called `Id`. The `Id` property is initialized with a new UUIDv4 value. The list is then sorted by the `Id` property and printed to the console.
 
-When you run this code, you will see that the list is sorted by the `Id` property, but the order of the records is essentially random. 
+When you run this code, you will see that the list is sorted by the `Id` property, but the order of the records is essentially random.
 
 ```
 Person { Name = Charlie, Age = 35, Id = 10a6b428-76b7-4ff3-b222-2cf5f17a631e, CreatedAt = 8/07/2024 4:17:44 AM }
@@ -90,7 +90,6 @@ public record Person(string Name, int Age)
 ```
 
 With the above changes in place, the code will now generate database-friendly UUIDs using the specified database format (SQLite in this stance). When you run the code, you will see that the list is still sorted by the `Id` property, but now the order of the records is sequential in line with the creation time.
-
 
 ```
 Person { Name = Alice, Age = 30, Id = 01909097-36d1-71f4-a1e7-ac01e77be6c8, CreatedAt = 8/07/2024 4:25:47 AM }

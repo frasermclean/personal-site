@@ -29,6 +29,7 @@ After some research, I believe I have come up with a solid and flexible solution
 ## Prerequisites
 
 Before we begin, make sure you have the following prerequisites in place:
+
 - Basic knowledge of Docker and Docker Compose.
 - A server or computer where you can run Docker and Docker Compose. This could be a dedicated server, a VPS, or even your local machine.
 - A web browser to access the ntfy web interface and Apprise dashboard.

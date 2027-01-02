@@ -1,14 +1,9 @@
-import Carousel from "./Carousel.astro";
-import {
-  type CarouselApi,
-  type CarouselManager,
-  type CarouselOptions,
-  initCarousel,
-} from "./carousel-script";
-import CarouselContent from "./CarouselContent.astro";
-import CarouselItem from "./CarouselItem.astro";
-import CarouselNext from "./CarouselNext.astro";
-import CarouselPrevious from "./CarouselPrevious.astro";
+import Carousel from './Carousel.astro';
+import { type CarouselApi, type CarouselManager, type CarouselOptions, initCarousel } from './carousel-script';
+import CarouselContent from './CarouselContent.astro';
+import CarouselItem from './CarouselItem.astro';
+import CarouselNext from './CarouselNext.astro';
+import CarouselPrevious from './CarouselPrevious.astro';
 
 export {
   Carousel,
@@ -19,7 +14,7 @@ export {
   CarouselNext,
   type CarouselOptions,
   CarouselPrevious,
-  initCarousel,
+  initCarousel
 };
 
 export default {
@@ -28,5 +23,5 @@ export default {
   Item: CarouselItem,
   Next: CarouselNext,
   Previous: CarouselPrevious,
-  init: initCarousel,
+  init: initCarousel
 };

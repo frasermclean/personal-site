@@ -83,15 +83,14 @@ if (rest['aria-label']) {
       data-slot="switch-toggle"
       style={{
         '--translation': `calc((var(--spacing) * ${sizeMultiplier}) + (var(--padding) * 2) - var(--border-offset))`
-      }}></span>
+      }}
+    ></span>
   </button>
-  {
-    label && (
-      <label for={id} class={switchLabel({ size })} data-slot="switch-label">
-        {label}
-      </label>
-    )
-  }
+  {label && (
+    <label for={id} class={switchLabel({ size })} data-slot="switch-label">
+      {label}
+    </label>
+  )}
 </div>
 
 <script>

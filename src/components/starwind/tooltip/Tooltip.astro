@@ -27,7 +27,7 @@ const { openDelay = 200, closeDelay = 200, disableHoverableContent = false, clas
   data-state="closed"
   data-open-delay={openDelay}
   data-close-delay={closeDelay}
-  {...!disableHoverableContent && { 'data-content-hoverable': '' }}
+  {...(!disableHoverableContent && { 'data-content-hoverable': '' })}
   data-slot="tooltip"
 >
   <slot />

@@ -20,22 +20,20 @@ const links = await getSyndicationLinks(slug);
 const canEdit = Astro.locals.user?.isOwner || false;
 ---
 
-{
-  (links.length > 0 || canEdit) && (
-    <section class="flex flex-col gap-2">
-      <div class="flex items-center gap-2 text-secondary">
-        <ShareIcon width={20} height={20} />
-        <h2 class="font-heading text-xl font-bold">Syndication</h2>
-      </div>
-      <ul class="ml-3" data-syndication-list>
-        {links.map((href) => (
-          <li>
-            <SyndicationLink {href} />
-          </li>
-        ))}
-      </ul>
+{(links.length > 0 || canEdit) && (
+  <section class="flex flex-col gap-2">
+    <div class="flex items-center gap-2 text-secondary">
+      <ShareIcon width={20} height={20} />
+      <h2 class="font-heading text-xl font-bold">Syndication</h2>
+    </div>
+    <ul class="ml-3" data-syndication-list>
+      {links.map((href) => (
+        <li>
+          <SyndicationLink {href} />
+        </li>
+      ))}
+    </ul>
 
-      {canEdit && <SyndicationLinksEdit slug={slug} links={links} />}
-    </section>
-  )
-}
+    {canEdit && <SyndicationLinksEdit slug={slug} links={links} />}
+  </section>
+)}

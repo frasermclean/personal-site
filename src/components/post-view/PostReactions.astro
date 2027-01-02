@@ -20,50 +20,48 @@ if (error) {
 ---
 
 <section class="my-8 flex flex-col gap-4">
-  <h2 id="reactions" class="font-heading text-2xl font-bold text-primary md:text-4xl">Reactions</h2>
+  <h2 id="reactions" class="font-heading text-2xl font-bold text-primary md:text-4xl">
+    Reactions
+  </h2>
 
-  {
-    likes.length > 0 && (
-      <section class="flex flex-col gap-2">
-        <header class="flex items-center gap-2">
-          <h3 class="font-heading text-xl font-semibold text-secondary sm:text-2xl">Likes</h3>
-          <Badge variant="ghost" size="md">
-            {likes.length}
-          </Badge>
-        </header>
+  {likes.length > 0 && (
+    <section class="flex flex-col gap-2">
+      <header class="flex items-center gap-2">
+        <h3 class="font-heading text-xl font-semibold text-secondary sm:text-2xl">Likes</h3>
+        <Badge variant="ghost" size="md">
+          {likes.length}
+        </Badge>
+      </header>
 
-        <ul class="flex flex-wrap gap-1">
-          {likes
-            .filter((like) => like.authorName && like.avatarUrl)
-            .map((like) => (
-              <li>
-                <PostLike {...like} />
-              </li>
-            ))}
-        </ul>
-      </section>
-    )
-  }
-
-  {
-    comments.length > 0 && (
-      <section class="flex flex-col gap-2">
-        <header class="flex items-center gap-2">
-          <h3 class="font-heading text-xl font-semibold text-secondary sm:text-2xl">Comments</h3>
-          <Badge variant="ghost" size="md">
-            {comments.length}
-          </Badge>
-        </header>
-
-        <ul class="flex flex-col gap-2">
-          {comments.map((comment) => (
+      <ul class="flex flex-wrap gap-1">
+        {likes
+          .filter((like) => like.authorName && like.avatarUrl)
+          .map((like) => (
             <li>
-              <PostComment {...comment} />
+              <PostLike {...like} />
             </li>
           ))}
-        </ul>
-      </section>
-    )
-  }
+      </ul>
+    </section>
+  )}
+
+  {comments.length > 0 && (
+    <section class="flex flex-col gap-2">
+      <header class="flex items-center gap-2">
+        <h3 class="font-heading text-xl font-semibold text-secondary sm:text-2xl">Comments</h3>
+        <Badge variant="ghost" size="md">
+          {comments.length}
+        </Badge>
+      </header>
+
+      <ul class="flex flex-col gap-2">
+        {comments.map((comment) => (
+          <li>
+            <PostComment {...comment} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
   <BubblesVoteCount {slug} />
 </section>

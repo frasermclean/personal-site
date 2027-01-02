@@ -36,9 +36,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <p class="p-summary text-lg text-muted-foreground md:text-xl">{description}</p>
   </hgroup>
 
-  <div
-    class="space-2 md:space-4 flex w-full flex-col items-center justify-center gap-4 text-sm text-muted-foreground/80 sm:flex-row"
-  >
+  <div class="space-2 md:space-4 flex w-full flex-col items-center justify-center gap-4 text-sm text-muted-foreground/80 sm:flex-row">
     <div aria-label="Published on">
       <CalendarIcon
         width={20}
@@ -61,34 +59,30 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
       Fraser McLean
     </a>
 
-    {
-      showUpdatedDate && (
-        <div aria-label="Last updated on">
-          <PencilCheckIcon
-            width={20}
-            height={20}
-            class="mr-2 inline-block text-muted-foreground"
-            stroke-width={1}
-            aria-hidden="true"
-          />
-          <FormattedDate date={updatedDateAsDate} class="dt-updated" />
-        </div>
-      )
-    }
+    {showUpdatedDate && (
+      <div aria-label="Last updated on">
+        <PencilCheckIcon
+          width={20}
+          height={20}
+          class="mr-2 inline-block text-muted-foreground"
+          stroke-width={1}
+          aria-hidden="true"
+        />
+        <FormattedDate date={updatedDateAsDate} class="dt-updated" />
+      </div>
+    )}
 
-    {
-      readingTime && (
-        <div aria-label="Estimated reading time">
-          <ClockIcon
-            width={20}
-            height={20}
-            class="mr-2 inline-block text-muted-foreground"
-            stroke-width={1}
-            aria-hidden="true"
-          />
-          <span>{readingTime}</span>
-        </div>
-      )
-    }
+    {readingTime && (
+      <div aria-label="Estimated reading time">
+        <ClockIcon
+          width={20}
+          height={20}
+          class="mr-2 inline-block text-muted-foreground"
+          stroke-width={1}
+          aria-hidden="true"
+        />
+        <span>{readingTime}</span>
+      </div>
+    )}
   </div>
 </section>

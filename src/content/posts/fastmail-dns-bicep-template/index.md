@@ -8,6 +8,7 @@ heroImage:
 tags: ['azure', 'bicep', 'fastmail', 'dns']
 
 ---
+
 ## Introduction
 
 If you're looking for a way to automate your [Azure DNS](https://azure.microsoft.com/en-us/products/dns)
@@ -16,9 +17,9 @@ This is a Bicep template that extended an existing DNS zone resource and adds th
 
 ## Usage
 
-* The first parameter: `zoneName` is required and is the name of the existing DNS zone to reference.
-* The second optional parameter, `recordTTL`, is the time to live for DNS records (in seconds). The default is 3600 seconds (1 hour).
-* The third optional parameter, `existingTxtRecords`, is an array of existing text records that should be kept. The default is an empty array.
+- The first parameter: `zoneName` is required and is the name of the existing DNS zone to reference.
+- The second optional parameter, `recordTTL`, is the time to live for DNS records (in seconds). The default is 3600 seconds (1 hour).
+- The third optional parameter, `existingTxtRecords`, is an array of existing text records that should be kept. The default is an empty array.
 
 ```bicep
 targetScope = 'resourceGroup'

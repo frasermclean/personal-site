@@ -96,6 +96,7 @@ AdGuard Home allows extensive customization of DNS settings, including the abili
 To change the upstream DNS servers, navigate to the **Settings** tab in the AdGuard Home web interface and select the **DNS settings** option. You can add multiple upstream DNS servers and choose the preferred protocol (DNS over HTTPS, DNS over TLS, or plain DNS).
 
 Here are the upstream DNS servers I am using:
+
 ```
 9.9.9.9
 149.112.112.112
@@ -116,11 +117,13 @@ tls://dns.google
 To verify that AdGuard Home is working correctly, you can perform a DNS resolution test using `nslookup` or `dig` commands. Open a terminal window on your host system and run one of the following commands:
 
 ### Using nslookup (Windows)
+
 ```bash
 nslookup google.com <your-host-ip>
 ```
 
 ### Using dig (Linux/macOS)
+
 ```bash
 dig google.com @<your-host-ip>
 ```
@@ -147,4 +150,3 @@ This command will pull the latest version of the AdGuard Home image from Docker 
 ## Conclusion
 
 Congratulations! You've successfully set up AdGuard Home using Docker Compose. You now have a network-wide ad-and-tracker blocking DNS server that can protect all devices on your local network. Enjoy a cleaner, faster, and more secure browsing experience with AdGuard Home.
-

@@ -23,8 +23,14 @@ const description = 'The page you are looking for does not exist.';
     />
     <p class="my-4 text-lg">The page you are looking for does not exist.</p>
     <nav class="flex flex-wrap justify-center gap-4">
-      <ButtonLink href="/" class="w-40" variant="primary"> Back to Home </ButtonLink>
-      <ButtonLink href={POSTS_PATH} class="w-40"> Read the Blog </ButtonLink>
+      <ButtonLink href="/" class="w-40" variant="primary">
+        {' '}
+        Back to Home{' '}
+      </ButtonLink>
+      <ButtonLink href={POSTS_PATH} class="w-40">
+        {' '}
+        Read the Blog{' '}
+      </ButtonLink>
     </nav>
   </Card>
 </BaseLayout>

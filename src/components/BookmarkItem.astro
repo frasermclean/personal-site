@@ -16,8 +16,6 @@ const { title, description, url } = Astro.props;
     <CardHeader>
       <CardTitle>{title}</CardTitle>
     </CardHeader>
-    <CardContent class="text-muted-foreground">
-      {description}
-    </CardContent>
+    <CardContent class="text-muted-foreground">{description}</CardContent>
   </Card>
 </Link>

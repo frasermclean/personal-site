@@ -26,6 +26,8 @@ async function getProjectImage(imageFile?: string) {
 <BaseLayout {title} {description}>
   <HeroSection {title} subtitle={description} />
   <ul class="mx-auto flex max-w-4xl flex-col gap-4">
-    {collection.map(async (entry) => <ProjectCard {entry} />)}
+    {collection.map(async (entry) => (
+      <ProjectCard {entry} />
+    ))}
   </ul>
 </BaseLayout>

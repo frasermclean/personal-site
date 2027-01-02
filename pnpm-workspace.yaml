@@ -3,4 +3,4 @@ allowBuilds:
   sharp: true
   workerd: true
 minimumReleaseAgeExclude:
-  - "@astrojs/mdx@7.0.1"
+  - '@astrojs/mdx@7.0.1'

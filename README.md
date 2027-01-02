@@ -6,10 +6,10 @@ This repository contains the source code for my personal website, which serves a
 blog posts, and contact information. The website is built using Astro and hosted on Cloudflare Workers.
 
 ## Project Structure
+
 - `images/`: Contains some image file formats that are used to create the images on the site. These files are not served directly, but are used to generate optimized images for the website.
 - `public/`: Contains static content that is served directly, such as favicon images and the robots.txt file.
 - `src/`: Contains the source code for the website, including components, pages, and styles.
-
 
 ## Local Development
 

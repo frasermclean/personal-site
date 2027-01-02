@@ -29,6 +29,7 @@ The problem with this approach is that it can be slow 🦥, especially when runn
 It's important to understand the different environments in which your application will run and how authentication should be handled in each one. For example, you may have different requirements for your production environment compared to your development environment:
 
 ### Example environment
+
 - **Production** - Managed identity
 - **Development** - Azure CLI
 

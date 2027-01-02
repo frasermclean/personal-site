@@ -32,16 +32,14 @@ const { authorName, authorInitials, avatarUrl, commentText, publishDate, sourceU
         <FormattedDate date={publishDate} />
       </div>
 
-      {
-        sourcePlatform && (
-          <div class="flex items-center gap-1">
-            {sourcePlatform}
-            {sourcePlatform === 'Reddit' && <RedditIcon width={16} height={16} stroke-width={1} />}
-            {sourcePlatform === 'Bluesky' && <BlueskyIcon width={16} height={16} stroke-width={1} />}
-            {sourcePlatform === 'Mastodon' && <MastodonIcon width={16} height={16} stroke-width={1} />}
-          </div>
-        )
-      }
+      {sourcePlatform && (
+        <div class="flex items-center gap-1">
+          {sourcePlatform}
+          {sourcePlatform === 'Reddit' && <RedditIcon width={16} height={16} stroke-width={1} />}
+          {sourcePlatform === 'Bluesky' && <BlueskyIcon width={16} height={16} stroke-width={1} />}
+          {sourcePlatform === 'Mastodon' && <MastodonIcon width={16} height={16} stroke-width={1} />}
+        </div>
+      )}
     </footer>
   </Card>
 </Link>

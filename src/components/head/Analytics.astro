@@ -13,10 +13,9 @@ const { analyticsPerformance, analyticsReplays } = await getSiteSettings();
   data-website-id={ANALYTICS_WEBSITE_ID}
   data-domains={ANALYTICS_DOMAIN || null}
   data-performance={analyticsPerformance || null}
-  data-tag={WORKERS_CI_BRANCH || null}></script>
+  data-tag={WORKERS_CI_BRANCH || null}
+></script>
 
-{
-  analyticsReplays && (
-    <script is:inline defer src={`${ANALYTICS_BASE_URL}/recorder.js`} data-website-id={ANALYTICS_WEBSITE_ID} />
-  )
-}
+{analyticsReplays && (
+  <script is:inline defer src={`${ANALYTICS_BASE_URL}/recorder.js`} data-website-id={ANALYTICS_WEBSITE_ID} />
+)}

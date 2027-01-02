@@ -1,7 +1,7 @@
-import Textarea, { textarea } from "./Textarea.astro";
+import Textarea, { textarea } from './Textarea.astro';
 
 const TextareaVariants = {
-  textarea,
+  textarea
 };
 
 export { Textarea, TextareaVariants };

@@ -60,29 +60,23 @@ function getPageLink(pageNumber: number) {
   <SectionHeading text="More Posts" />
   <Pagination>
     <PaginationContent>
-      {
-        page > 1 && (
-          <PaginationItem>
-            <PaginationPrevious href={getPreviousPageLink()} />
-          </PaginationItem>
-        )
-      }
-      {
-        Array.from({ length: totalPages }, (_, i) => (
-          <PaginationItem>
-            <PaginationLink href={getPageLink(i + 1)} isActive={i + 1 === page}>
-              {i + 1}
-            </PaginationLink>
-          </PaginationItem>
-        ))
-      }
-      {
-        page < totalPages && (
-          <PaginationItem>
-            <PaginationNext href={getNextPageLink()} />
-          </PaginationItem>
-        )
-      }
+      {page > 1 && (
+        <PaginationItem>
+          <PaginationPrevious href={getPreviousPageLink()} />
+        </PaginationItem>
+      )}
+      {Array.from({ length: totalPages }, (_, i) => (
+        <PaginationItem>
+          <PaginationLink href={getPageLink(i + 1)} isActive={i + 1 === page}>
+            {i + 1}
+          </PaginationLink>
+        </PaginationItem>
+      ))}
+      {page < totalPages && (
+        <PaginationItem>
+          <PaginationNext href={getNextPageLink()} />
+        </PaginationItem>
+      )}
     </PaginationContent>
   </Pagination>
 </section>

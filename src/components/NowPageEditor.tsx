@@ -68,7 +68,7 @@ export default function NowPageEditor({ initialContent }: NowPageEditorProps) {
         >
           Save correction
         </button>
-        <span className="text-muted-foreground text-sm">
+        <span className="text-sm text-muted-foreground">
           Publish adds a new entry to the history below; correction just fixes the current one in place.
         </span>
       </div>

@@ -88,17 +88,15 @@ const listTitle = isSearch ? 'Matching Posts' : 'Recent Posts';
 
   <section class="my-8">
     <SectionHeading Icon={ArticleIcon} text={listTitle} />
-    {
-      pageEntries.length > 0 ? (
-        <nav class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {pageEntries.map((entry) => (
-            <PostCard slug={entry.id} {...entry.data} />
-          ))}
-        </nav>
-      ) : (
-        <p class="my-8 text-center text-xl">No posts found that match your criteria.</p>
-      )
-    }
+    {pageEntries.length > 0 ? (
+      <nav class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {pageEntries.map((entry) => (
+          <PostCard slug={entry.id} {...entry.data} />
+        ))}
+      </nav>
+    ) : (
+      <p class="my-8 text-center text-xl">No posts found that match your criteria.</p>
+    )}
   </section>
 
   {totalPages > 1 && <PostListPagination {page} {totalPages} {tag} {category} />}

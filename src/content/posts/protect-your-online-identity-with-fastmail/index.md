@@ -13,6 +13,7 @@ links:
     website: https://www.fastmail.com
     image: https://www.fastmail.com/wp-content/uploads/2022/11/FM-Icon-RGB.png
 ---
+
 After a series of recent data breaches by a few high-profile Australian businesses, I was looking for ways to protect my online identity as much as possible. I have been using a personal Gmail account for many years and have signed up to many online services using this single address. I run my own personal domain and was looking for a way to migrate my email to utilizing my domain.
 
 After a bit of research, I came across [Fastmail](https://ref.fm/u29228064) – a privacy focused email hosting service. You can either have an address ending in `@fastmail.com` or use your own domain / domains. It has a really nice clean, ad-free user interface in my opinion. However, it is a premium service and you need to pay per user / mailbox. Sometimes paying for a quality product is worth it and they offered a 30 day no risk trial option, so I decided to give it a try.
