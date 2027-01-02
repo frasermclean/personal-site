@@ -2,6 +2,7 @@
 title: 'Database Friendly UUIDs'
 description: 'Make use of UUIDv7 to generate database optimzed primary key values'
 publishDate: '2024-07-08T12:04:14+08:00'
+updatedDate: 2025-11-26T12:38:26+11:00
 heroImage: 
   src: database-friendly-uuids.jpg
   alt: Abstract database art with unique identifiers

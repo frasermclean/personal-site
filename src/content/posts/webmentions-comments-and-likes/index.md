@@ -2,6 +2,7 @@
 title: Adding Webmention support my Astro site
 description: A walkthrough on how I added Webmention support to my Astro site to display comments and likes from other websites.
 publishDate: 2026-05-28
+updatedDate: 2026-05-28T11:22:51+01:00
 heroImage: 
   src: like-blocks.jpg
   alt: Wooden blocks spelling out the word "LIKE"

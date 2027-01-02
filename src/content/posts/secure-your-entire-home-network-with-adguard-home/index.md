@@ -2,6 +2,7 @@
 title: 'Secure your entire home network with AdGuard Home'
 description: 'Block ads on your home network via AdGuard Home and Docker Compose'
 publishDate: '2024-04-29T08:22:40+08:00'
+updatedDate: 2025-12-02T09:09:49+08:00
 heroImage: 
   src: adguard-home-guide.png
   alt: 'AdGuard Home setup guide illustration'

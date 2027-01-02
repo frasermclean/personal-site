@@ -2,6 +2,7 @@
 title: Remotely accessing self-hosted applications
 description: Comparison of private and public access methods for self-hosted applications, from VPNs and Tailscale to port forwarding and tunneling services.
 publishDate: 2025-12-30T07:54:00+08:00
+updatedDate: 2026-05-18T20:15:04+01:00
 heroImage: 
   src: remotely-accessing-self-hosted-applications.png
   alt: Post hero image showing logos of TailScale, Cloudflare and Pangolin

@@ -2,6 +2,7 @@
 title: Self-hosted notifications with ntfy and Apprise
 description: In this comprehensive guide, I walk through the process of setting up self-hosted notifications using ntfy and Apprise with Docker Compose.
 publishDate: 2025-10-28T09:37:59+08:00
+updatedDate: 2025-11-30T09:45:10+08:00
 heroImage: 
   src: self-hosted-notifications.jpg
   alt: Logos of ntfy, Apprise, and Docker on a dark background

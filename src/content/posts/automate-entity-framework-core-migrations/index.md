@@ -2,6 +2,7 @@
 title: 'Automate Entity Framework Core migrations'
 description: 'A guide on how to automate Entity Framework Core migrations in a GitHub Actions workflow'
 publishDate: '2025-01-24T10:36:09+08:00'
+updatedDate: 2025-11-19T14:14:07+08:00
 heroImage: 
   src: 'geese-flying.jpg'
   alt: 'Geese flying in a group during a migration'

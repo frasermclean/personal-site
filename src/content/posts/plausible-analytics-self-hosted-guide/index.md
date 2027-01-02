@@ -2,6 +2,7 @@
 title: 'Plausible Analytics self-hosted guide'
 description: 'Self host your own privacy focussed website analytics tool'
 publishDate: '2023-12-14T09:11:23+08:00'
+updatedDate: 2025-11-26T12:38:26+11:00
 heroImage: 
   src: plausible-analytics-self-hosted-guide.jpg
   alt: Abstract analytics art with privacy concept

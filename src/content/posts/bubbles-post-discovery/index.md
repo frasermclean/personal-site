@@ -2,6 +2,7 @@
 title: Awesome post discovery with Bubbles
 description: Bubbles is a fantastic new service which aims to help users discover fresh IndieWeb content.
 publishDate: 2026-04-28T09:11:15Z
+updatedDate: 2026-05-18T20:15:04+01:00
 heroImage: 
   src: summer-bubbles.jpg
   alt: Bubbles floating in the air

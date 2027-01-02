@@ -26,7 +26,7 @@ pnpm db:migrate             # apply migrations/*.sql to the local D1 database
 pnpm db:migrate:remote      # apply migrations to the remote D1 database
 ```
 
-There is no separate lint script; formatting is via Prettier (`.prettierrc`, includes `prettier-plugin-astro` and `prettier-plugin-tailwindcss`). Run `pnpm exec prettier --write .` if needed. Commit large reformats separately and add the commit hash to `.git-blame-ignore-revs`: post "updated" dates come from git history, and commits listed there are skipped. Merge such branches with a merge commit, since squashing or rebasing changes the hash.
+There is no separate lint script; formatting is via Prettier (`.prettierrc`, includes `prettier-plugin-astro` and `prettier-plugin-tailwindcss`). Run `pnpm exec prettier --write .` if needed. Commit large reformats separately and add the commit hash to `.git-blame-ignore-revs`, and merge with a merge commit, since squashing or rebasing changes the hash.
 
 ## Architecture Notes
 
@@ -64,12 +64,12 @@ All server-side mutations (form submissions, likes, sign-in/out, admin settings 
 
 `src/content.config.ts` defines four Astro content collections:
 
-- `posts` — Markdown/MDX files under `src/content/posts/`, schema includes `heroImage`, `category` (`guide`/`project`/`review`), `tags`, `showReactions`, `isFeatured`.
+- `posts` — Markdown/MDX files under `src/content/posts/`, schema includes `publishDate`, optional `updatedDate` (set by hand when a post's content is meaningfully revised), `heroImage`, `category` (`guide`/`project`/`review`), `tags`, `showReactions`, `isFeatured`.
 - `projects` — loaded from `src/data/projects.json`.
 - `bookmarks` — loaded from `src/data/bookmarks.json`, grouped by `category`.
 - `ecsQuestions` — loaded from `src/data/ecs-questions.json`, used by the ECS quiz.
 
-Markdown processing (`astro.config.mjs`) uses custom remark plugins (`src/lib/remark-plugins.ts`: reading time, git last-updated date, external link handling) and `rehype-figure`; Shiki themes are `light-plus`/`dark-plus`.
+Markdown processing (`astro.config.mjs`) uses custom remark plugins (`src/lib/remark-plugins.ts`: reading time, external link handling) and `rehype-figure`; Shiki themes are `light-plus`/`dark-plus`.
 
 ### Caching strategy (`src/middleware.ts`)
 

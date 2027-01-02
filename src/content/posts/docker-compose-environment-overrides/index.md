@@ -2,6 +2,7 @@
 title: Docker Compose Environment Overrides
 description: Walkthrough on how I use Docker Compose environment overrides to manage different configurations for development and production environments.
 publishDate: 2026-05-04
+updatedDate: 2026-05-18T20:15:04+01:00
 heroImage: 
   src: shipping-containers.jpg
   alt: Shipping containers stacked on top of each other

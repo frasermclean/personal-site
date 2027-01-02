@@ -11,19 +11,14 @@ interface Props {
   title: string;
   description: string;
   publishDate: Date;
-  updatedDate?: string;
+  updatedDate?: Date;
   readingTime?: string;
 }
 
 const { class: className, title, description, publishDate, updatedDate, readingTime } = Astro.props as Props;
 
-const updatedDateAsDate = updatedDate ? new Date(updatedDate) : null;
-const showUpdatedDate =
-  updatedDateAsDate &&
-  (() => {
-    const hoursDiff = (updatedDateAsDate.getTime() - publishDate.getTime()) / (1000 * 60 * 60);
-    return hoursDiff >= 24;
-  })();
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const showUpdatedDate = updatedDate && updatedDate.getTime() - publishDate.getTime() >= DAY_IN_MS;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -68,7 +63,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
           stroke-width={1}
           aria-hidden="true"
         />
-        <FormattedDate date={updatedDateAsDate} class="dt-updated" />
+        <FormattedDate date={updatedDate} class="dt-updated" />
       </div>
     )}
 

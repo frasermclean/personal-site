@@ -2,6 +2,7 @@
 title: 'Protect your online identity with Fastmail'
 description: 'Personal review of Fastmail email service.'
 publishDate: '2023-11-08T19:42:58+08:00'
+updatedDate: 2025-11-26T12:38:26+11:00
 heroImage:  
   src: hacker-monitors.jpg
   alt: Hacker looking at multiple monitors in dark room

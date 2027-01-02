@@ -2,6 +2,7 @@
 title: 'Fastmail DNS Bicep Template'
 description: 'Handy Bicep template for adding required Fastmail DNS records to Azure DNS'
 publishDate: '2023-10-21T12:30:02+11:00'
+updatedDate: 2025-11-19T15:46:43+08:00
 heroImage: 
   src: 'letter-envelopes.jpg'
   alt: 'A stack of letter envelopes'

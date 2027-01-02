@@ -7,7 +7,7 @@ export async function GET() {
   const posts = await getCollection('posts');
   const urlEntries = posts
     .map((post) => {
-      const updatedAt = post.data.publishDate.toISOString();
+      const updatedAt = (post.data.updatedDate ?? post.data.publishDate).toISOString();
       return `<url><loc>${SITE_URL}/posts/${post.id}</loc><lastmod>${updatedAt}</lastmod></url>`;
     })
     .join('');

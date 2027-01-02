@@ -10,7 +10,7 @@ interface Props {
   description: string;
   image: ImageMetadata;
   publishDate: Date;
-  updatedDate?: string;
+  updatedDate?: Date;
 }
 
 const { title, description, image, publishDate, updatedDate } = Astro.props as Props;
