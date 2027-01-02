@@ -2,6 +2,7 @@
 title: Docker Compose Environment Overrides
 description: Walkthrough on how I use Docker Compose environment overrides to manage different configurations for development and production environments.
 publishDate: 2026-05-04
+updatedDate: 2026-05-18T20:15:04+01:00
 heroImage: 
   src: shipping-containers.jpg
   alt: Shipping containers stacked on top of each other
@@ -104,6 +105,7 @@ networks:
 Additional labels and network configurations are added to route traffic through Traefik, and the port mappings are ommitted since the services will be accessed through the reverse proxy.
 
 #### Deploying with Overrides
+
 In order to use the production configuration, I can specify the override file when running the compose command:
 
 ```bash

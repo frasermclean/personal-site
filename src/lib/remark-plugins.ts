@@ -1,4 +1,3 @@
-import { execSync } from 'child_process';
 import type { Root } from 'mdast';
 import { toString } from 'mdast-util-to-string';
 import getReadingTime from 'reading-time';
@@ -20,15 +19,6 @@ export const readingTime: Plugin<[], Root> = () => {
     const textOnPage = toString(tree);
     const readingTime = getReadingTime(textOnPage, { wordsPerMinute: 200 });
     astroFile.data.astro.frontmatter.readingTime = `${Math.ceil(readingTime.minutes)} minute read`;
-  };
-};
-
-export const gitUpdatedDate: Plugin<[], Root> = () => {
-  return (_, file) => {
-    const astroFile = file as AstroVFile;
-    const filePath = astroFile.history[0];
-    const result = execSync(`git log -1 --pretty="format:%cI" "${filePath}"`);
-    astroFile.data.astro.frontmatter.updatedDate = result.toString().trim();
   };
 };
 

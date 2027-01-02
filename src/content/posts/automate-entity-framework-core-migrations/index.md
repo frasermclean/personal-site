@@ -2,6 +2,7 @@
 title: 'Automate Entity Framework Core migrations'
 description: 'A guide on how to automate Entity Framework Core migrations in a GitHub Actions workflow'
 publishDate: '2025-01-24T10:36:09+08:00'
+updatedDate: 2025-11-19T14:14:07+08:00
 heroImage: 
   src: 'geese-flying.jpg'
   alt: 'Geese flying in a group during a migration'
@@ -11,7 +12,7 @@ tags: ['azure', 'azure-sql', 'github-actions', 'automation', 'entity-framework-c
 
 ## Introduction
 
-As time goes by when you're working on your app and adding new features, your initial database design might need to be updated. When working with [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/), it's common practice to use migrations to manage changes to your database schema.  
+As time goes by when you're working on your app and adding new features, your initial database design might need to be updated. When working with [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/), it's common practice to use migrations to manage changes to your database schema.
 
 Migrations allow you to define changes to your database schema in code and apply them to your database. This is a powerful feature that can help you keep your database schema in sync with your codebase.
 
@@ -21,9 +22,9 @@ It becomes a little more tricky when you want those migrations applied to a shar
 
 ## Pre-requisites
 
-* A modern .NET (6+) project using Entity Framework Core
-* Compatible databases (e.g., SQL Server, Azure SQL, PostgreSQL, etc.)
-* The `dotnet-ef` tool installed. This can be installed using the following command:
+- A modern .NET (6+) project using Entity Framework Core
+- Compatible databases (e.g., SQL Server, Azure SQL, PostgreSQL, etc.)
+- The `dotnet-ef` tool installed. This can be installed using the following command:
 
 ```bash
 dotnet tool install --global dotnet-ef
@@ -32,8 +33,9 @@ dotnet tool install --global dotnet-ef
 ## Example project setup
 
 For this guide, I'll be using 2 .NET 9 projects:
-* Api - An ASP.NET Core Web API project (the startup project)
-* Infrastructure - A .NET Core class library project that contains the Entity Framework Core DbContext and migrations
+
+- Api - An ASP.NET Core Web API project (the startup project)
+- Infrastructure - A .NET Core class library project that contains the Entity Framework Core DbContext and migrations
 
 Please note that many items are omitted for brevity.
 
@@ -126,7 +128,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 9
-      
+
       # Install EF tool globally
       - name: Install EF tool
         run: dotnet tool install --global dotnet-ef
@@ -205,7 +207,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 9
-      
+
       # Install EF tool globally
       - name: Install EF tool
         run: dotnet tool install --global dotnet-ef

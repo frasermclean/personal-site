@@ -27,22 +27,20 @@ if (Astro.slots.has('default')) {
 }
 ---
 
-{
-  asChild && hasChildren ? (
-    <div class:list={['starwind-dropdown-trigger', className]} data-slot="dropdown-trigger" data-as-child>
-      <slot />
-    </div>
-  ) : (
-    <button
-      class={dropdownTrigger({ class: className })}
-      type="button"
-      aria-haspopup="true"
-      aria-expanded="false"
-      data-state="closed"
-      {...rest}
-      data-slot="dropdown-trigger"
-    >
-      <slot />
-    </button>
-  )
-}
+{asChild && hasChildren ? (
+  <div class:list={['starwind-dropdown-trigger', className]} data-slot="dropdown-trigger" data-as-child>
+    <slot />
+  </div>
+) : (
+  <button
+    class={dropdownTrigger({ class: className })}
+    type="button"
+    aria-haspopup="true"
+    aria-expanded="false"
+    data-state="closed"
+    {...rest}
+    data-slot="dropdown-trigger"
+  >
+    <slot />
+  </button>
+)}

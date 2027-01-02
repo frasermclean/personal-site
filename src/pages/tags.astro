@@ -36,16 +36,14 @@ const tagsWithCounts = Object.entries(tagCounts).sort(([tagA], [tagB]) =>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {
-          tagsWithCounts.map(([tag, count]) => (
-            <TableRow>
-              <TableCell>
-                <TagLink {tag}>{tag}</TagLink>
-              </TableCell>
-              <TableCell class="text-right">{count}</TableCell>
-            </TableRow>
-          ))
-        }
+        {tagsWithCounts.map(([tag, count]) => (
+          <TableRow>
+            <TableCell>
+              <TagLink {tag}>{tag}</TagLink>
+            </TableCell>
+            <TableCell class="text-right">{count}</TableCell>
+          </TableRow>
+        ))}
       </TableBody>
       <TableFoot>
         <TableRow>

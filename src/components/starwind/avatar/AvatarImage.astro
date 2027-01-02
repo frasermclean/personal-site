@@ -20,30 +20,26 @@ if (!src && !image) {
 }
 ---
 
-{
-  src && (
-    // eslint-disable-next-line astro/jsx-a11y/no-noninteractive-element-interactions
-    <img
-      src={src}
-      alt={alt}
-      class={avatarImage({ class: className })}
-      width={64}
-      height={64}
-      onerror="this.style.display='none'"
-      {...rest}
-      data-slot="avatar-image"
-    />
-  )
-}
-{
-  image && (
-    <Image
-      src={image}
-      alt={alt}
-      class={avatarImage({ class: className })}
-      width={64}
-      {...rest}
-      data-slot="avatar-image"
-    />
-  )
-}
+{src && (
+  // eslint-disable-next-line astro/jsx-a11y/no-noninteractive-element-interactions
+  <img
+    src={src}
+    alt={alt}
+    class={avatarImage({ class: className })}
+    width={64}
+    height={64}
+    onerror="this.style.display='none'"
+    {...rest}
+    data-slot="avatar-image"
+  />
+)}
+{image && (
+  <Image
+    src={image}
+    alt={alt}
+    class={avatarImage({ class: className })}
+    width={64}
+    {...rest}
+    data-slot="avatar-image"
+  />
+)}

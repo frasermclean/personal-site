@@ -36,16 +36,14 @@ const links = [
     </p>
     <nav class="flex flex-col items-center gap-1 text-sm text-neutral-500 sm:flex-row sm:gap-4">
       <ul class="flex gap-4">
-        {
-          links.map(({ href, label, Icon }) => (
-            <li>
-              <Link href={href} class="text-sm text-neutral-500 hover:text-accent/90 hover:underline">
-                <Icon class="mr-1 inline-block" width={16} height={16} stroke-width={1.5} />
-                {label}
-              </Link>
-            </li>
-          ))
-        }
+        {links.map(({ href, label, Icon }) => (
+          <li>
+            <Link href={href} class="text-sm text-neutral-500 hover:text-accent/90 hover:underline">
+              <Icon class="mr-1 inline-block" width={16} height={16} stroke-width={1.5} />
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
 
       <div class="flex gap-2 sm:gap-3">

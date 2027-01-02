@@ -40,53 +40,45 @@ const otherLinks = [
 <Dropdown>
   <DropdownTrigger asChild>
     <Button size="icon" class="rounded-full" aria-label="User menu">
-      {
-        user ? (
-          <Avatar size="sm">
-            <AvatarImage src={user.avatarUrl} alt={displayName} />
-            <AvatarFallback>{displayName?.[0]}</AvatarFallback>
-          </Avatar>
-        ) : (
-          <MenuIcon />
-        )
-      }
+      {user ? (
+        <Avatar size="sm">
+          <AvatarImage src={user.avatarUrl} alt={displayName} />
+          <AvatarFallback>{displayName?.[0]}</AvatarFallback>
+        </Avatar>
+      ) : (
+        <MenuIcon />
+      )}
     </Button>
   </DropdownTrigger>
   <DropdownContent align="end">
     <nav class="sm:hidden">
       <ul>
-        {
-          links.map(({ href, text, Icon }) => (
-            <li>
-              <DropdownItem as="a" href={href}>
-                {Icon && <Icon width={28} stroke-width={1.25} />}
-                {text}
-              </DropdownItem>
-            </li>
-          ))
-        }
+        {links.map(({ href, text, Icon }) => (
+          <li>
+            <DropdownItem as="a" href={href}>
+              {Icon && <Icon width={28} stroke-width={1.25} />}
+              {text}
+            </DropdownItem>
+          </li>
+        ))}
       </ul>
 
       <DropdownSeparator />
     </nav>
 
-    {
-      otherLinks.map(({ href, text, Icon }) => (
-        <DropdownItem as="a" href={href}>
-          {Icon && <Icon width={28} stroke-width={1.25} />}
-          {text}
-        </DropdownItem>
-      ))
-    }
+    {otherLinks.map(({ href, text, Icon }) => (
+      <DropdownItem as="a" href={href}>
+        {Icon && <Icon width={28} stroke-width={1.25} />}
+        {text}
+      </DropdownItem>
+    ))}
 
-    {
-      user?.isOwner && (
-        <DropdownItem as="a" href={SETTINGS_PATH}>
-          <SettingsIcon width={28} stroke-width={1.25} />
-          Site Settings
-        </DropdownItem>
-      )
-    }
+    {user?.isOwner && (
+      <DropdownItem as="a" href={SETTINGS_PATH}>
+        <SettingsIcon width={28} stroke-width={1.25} />
+        Site Settings
+      </DropdownItem>
+    )}
 
     <DropdownSeparator />
 

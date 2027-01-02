@@ -69,7 +69,7 @@ const {
   data-side={side}
   data-align={align}
   data-side-offset={sideOffset}
-  {...avoidCollisions && { 'data-avoid-collisions': '' }}
+  {...(avoidCollisions && { 'data-avoid-collisions': '' })}
   role="tooltip"
   style={{ animationDuration: `${animationDuration}ms` }}
   data-slot="tooltip-content"

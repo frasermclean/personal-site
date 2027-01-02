@@ -13,22 +13,20 @@ const { slug } = Astro.props;
 const { id, count } = await getVoteCount(slug);
 ---
 
-{
-  id && (
-    <div class="w-full">
-      <ButtonLink
-        href={`https://bubbles.town/entry/${id}`}
-        class="mx-auto flex w-60 justify-between gap-2 text-sm text-muted-foreground"
-        variant="ghost"
-      >
-        <div class="flex items-center gap-1 text-accent">
-          {count} votes <TriangleIcon width={16} height={16} />
-        </div>
-        <div>
-          on Bubbles
-          <Image src={BubblesLogo} alt="Bubbles logo" width={24} height={24} class="ml-1 inline-block" />
-        </div>
-      </ButtonLink>
-    </div>
-  )
-}
+{id && (
+  <div class="w-full">
+    <ButtonLink
+      href={`https://bubbles.town/entry/${id}`}
+      class="mx-auto flex w-60 justify-between gap-2 text-sm text-muted-foreground"
+      variant="ghost"
+    >
+      <div class="flex items-center gap-1 text-accent">
+        {count} votes <TriangleIcon width={16} height={16} />
+      </div>
+      <div>
+        on Bubbles
+        <Image src={BubblesLogo} alt="Bubbles logo" width={24} height={24} class="ml-1 inline-block" />
+      </div>
+    </ButtonLink>
+  </div>
+)}

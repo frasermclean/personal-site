@@ -2,6 +2,7 @@
 title: 'Speed up Azure local development'
 description: 'A guide on how to speed up local development via a custom TokenCredential factory'
 publishDate: '2024-10-14T09:07:15+08:00'
+updatedDate: 2025-11-26T12:55:49+11:00
 heroImage: 
   src: coder-multi-monitor.jpg
   alt: Computer programmer sitting at a desk with multiple monitors displaying code
@@ -29,6 +30,7 @@ The problem with this approach is that it can be slow 🦥, especially when runn
 It's important to understand the different environments in which your application will run and how authentication should be handled in each one. For example, you may have different requirements for your production environment compared to your development environment:
 
 ### Example environment
+
 - **Production** - Managed identity
 - **Development** - Azure CLI
 

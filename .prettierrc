@@ -8,6 +8,12 @@
       "options": {
         "parser": "astro"
       }
+    },
+    {
+      "files": "src/content/**/*.{md,mdx}",
+      "options": {
+        "embeddedLanguageFormatting": "off"
+      }
     }
   ],
   "tailwindStylesheet": "src/styles/starwind.css",

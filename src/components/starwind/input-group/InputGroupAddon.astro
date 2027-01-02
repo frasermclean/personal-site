@@ -53,8 +53,7 @@ const { align, class: className, ...rest } = Astro.props;
       if ((e.target as HTMLElement).closest('button')) return;
 
       const input = this.addon.parentElement?.querySelector('input, textarea') as
-        | HTMLInputElement
-        | HTMLTextAreaElement;
+        HTMLInputElement | HTMLTextAreaElement;
 
       if (input) {
         input.focus();

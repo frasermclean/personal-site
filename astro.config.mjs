@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 import rehypeFigure from 'rehype-figure';
 import { NOW_EDIT_PATH, SETTINGS_PATH, SITE_URL } from './src/constants.ts';
-import { externalLinks, gitUpdatedDate, readingTime } from './src/lib/remark-plugins.ts';
+import { externalLinks, readingTime } from './src/lib/remark-plugins.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -73,7 +73,7 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [readingTime, gitUpdatedDate, externalLinks],
+      remarkPlugins: [readingTime, externalLinks],
       rehypePlugins: [rehypeFigure]
     }),
     shikiConfig: {

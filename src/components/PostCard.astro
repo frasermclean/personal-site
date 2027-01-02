@@ -62,14 +62,12 @@ const { readingTime } = remarkPluginFrontmatter;
           <CalendarIcon width={20} height={20} class="inline-block" stroke-width={1} />
           <FormattedDate date={publishDate} />
         </div>
-        {
-          readingTime && (
-            <div class="flex gap-2">
-              <ClockIcon width={20} height={20} class="inline-block" stroke-width={1} />
-              <span>{readingTime}</span>
-            </div>
-          )
-        }
+        {readingTime && (
+          <div class="flex gap-2">
+            <ClockIcon width={20} height={20} class="inline-block" stroke-width={1} />
+            <span>{readingTime}</span>
+          </div>
+        )}
       </footer>
     </section>
   </Card>

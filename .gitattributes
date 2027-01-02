@@ -1,0 +1,2 @@
+# Use LF everywhere, including Windows checkouts, to match Prettier's default
+* text=auto eol=lf

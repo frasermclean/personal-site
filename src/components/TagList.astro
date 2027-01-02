@@ -18,13 +18,11 @@ const { title = 'Tags', tags } = Astro.props;
 
   <nav>
     <ul class="flex flex-wrap items-center gap-2">
-      {
-        tags.map((tag) => (
-          <li>
-            <TagLink tag={tag} />
-          </li>
-        ))
-      }
+      {tags.map((tag) => (
+        <li>
+          <TagLink tag={tag} />
+        </li>
+      ))}
     </ul>
   </nav>
 </section>

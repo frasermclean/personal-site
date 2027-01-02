@@ -2,6 +2,7 @@
 title: 'Plausible Analytics self-hosted guide'
 description: 'Self host your own privacy focussed website analytics tool'
 publishDate: '2023-12-14T09:11:23+08:00'
+updatedDate: 2025-11-26T12:38:26+11:00
 heroImage: 
   src: plausible-analytics-self-hosted-guide.jpg
   alt: Abstract analytics art with privacy concept
@@ -78,10 +79,10 @@ If the last line says: `database system is ready to accept connections`, then we
 
 ## ClickHouse database
 
-ClickHouse is another open-source database that Plausible Analytics uses for storing event data. We will need to define another service and volume in our existing `compose.yml` file: 
+ClickHouse is another open-source database that Plausible Analytics uses for storing event data. We will need to define another service and volume in our existing `compose.yml` file:
 
 ```yaml
-services: 
+services:
   # Previously created services have been omitted
 
   # ClickHouse server
@@ -126,7 +127,7 @@ services:
       - CLICKHOUSE_DATABASE_URL=http://clickhouse:8123/plausible_events
 ```
 
-After adding the above, we can run another `docker compose up -d` in the same directory. This should bring up our Plausible Analytics instance on port 8000. We can test this by visiting `http://localhost:8000` in our browser. 
+After adding the above, we can run another `docker compose up -d` in the same directory. This should bring up our Plausible Analytics instance on port 8000. We can test this by visiting `http://localhost:8000` in our browser.
 
 If everything went well, you should see a page similar to the following: ![Plausible Analaytics registration page](plausible-register.png)
 
@@ -149,7 +150,7 @@ services:
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-  
+
   # ClickHouse server
   clickhouse:
     image: clickhouse/clickhouse-server:23.3-alpine
@@ -160,7 +161,7 @@ services:
       nofile:
         soft: 262144
         hard: 262144
-  
+
   # Plausible Analytics
   plausible:
     image: plausible/analytics:v2.0

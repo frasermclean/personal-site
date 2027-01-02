@@ -30,6 +30,8 @@ const popularTags = Object.entries(tagCounts)
   <SectionHeading Icon={TagIcon} text="Tags" href={TAGS_PATH} />
 
   <div class="flex h-full grow flex-wrap items-center justify-center gap-2">
-    {popularTags.map((tag) => <TagLink {tag} />)}
+    {popularTags.map((tag) => (
+      <TagLink {tag} />
+    ))}
   </div>
 </section>

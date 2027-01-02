@@ -4,7 +4,7 @@ interface Props {
   description: string;
   image: ImageMetadata;
   publishDate: Date;
-  updatedDate?: string;
+  updatedDate?: Date;
 }
 
 const { title, description, image, publishDate, updatedDate } = Astro.props;
@@ -18,7 +18,7 @@ const scriptContent = JSON.stringify({
   image: [imageUrl],
   url: Astro.url,
   datePublished: publishDate.toISOString(),
-  dateModified: updatedDate ? new Date(updatedDate).toISOString() : publishDate.toISOString(),
+  dateModified: (updatedDate ?? publishDate).toISOString(),
   author: [
     {
       '@type': 'Person',

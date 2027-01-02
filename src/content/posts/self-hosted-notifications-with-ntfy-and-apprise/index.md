@@ -2,6 +2,7 @@
 title: Self-hosted notifications with ntfy and Apprise
 description: In this comprehensive guide, I walk through the process of setting up self-hosted notifications using ntfy and Apprise with Docker Compose.
 publishDate: 2025-10-28T09:37:59+08:00
+updatedDate: 2025-11-30T09:45:10+08:00
 heroImage: 
   src: self-hosted-notifications.jpg
   alt: Logos of ntfy, Apprise, and Docker on a dark background
@@ -29,6 +30,7 @@ After some research, I believe I have come up with a solid and flexible solution
 ## Prerequisites
 
 Before we begin, make sure you have the following prerequisites in place:
+
 - Basic knowledge of Docker and Docker Compose.
 - A server or computer where you can run Docker and Docker Compose. This could be a dedicated server, a VPS, or even your local machine.
 - A web browser to access the ntfy web interface and Apprise dashboard.

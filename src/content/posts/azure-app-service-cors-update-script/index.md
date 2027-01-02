@@ -2,6 +2,7 @@
 title: 'Azure App Service CORS update script'
 description: 'PowerShell script to automate updating CORS settings on an Azure App Service based on the origins of a Static Web App'
 publishDate: '2024-01-30T11:29:55+08:00'
+updatedDate: 2025-11-26T12:38:26+11:00
 heroImage: 
   src: app-service-cors-update-cover.jpg
   alt: Abstract Azure cloud service art with CORS concept
@@ -31,9 +32,9 @@ The script is written in PowerShell, and uses the [Azure CLI](https://learn.micr
 
 ### Assumptions
 
-* The script assumes that the Azure CLI is installed and configured and that you are logged in.
-* The script assumes that the App Service and the Static Web App are in the same resource group.
-* It also assumes that the Static Web App has already been deployed, and that the App Service has already been created.
+- The script assumes that the Azure CLI is installed and configured and that you are logged in.
+- The script assumes that the App Service and the Static Web App are in the same resource group.
+- It also assumes that the Static Web App has already been deployed, and that the App Service has already been created.
 
 ### Script content
 

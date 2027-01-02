@@ -11,12 +11,10 @@ export const breadcrumbLink = tv({ base: 'hover:text-foreground transition-color
 const { class: className, asChild = false, ...rest } = Astro.props;
 ---
 
-{
-  asChild ? (
+{asChild ? (
+  <slot />
+) : (
+  <a class={breadcrumbLink({ class: className })} {...rest} data-slot="breadcrumb-link">
     <slot />
-  ) : (
-    <a class={breadcrumbLink({ class: className })} {...rest} data-slot="breadcrumb-link">
-      <slot />
-    </a>
-  )
-}
+  </a>
+)}

@@ -2,6 +2,7 @@
 title: Adding Webmention support my Astro site
 description: A walkthrough on how I added Webmention support to my Astro site to display comments and likes from other websites.
 publishDate: 2026-05-28
+updatedDate: 2026-05-28T11:22:51+01:00
 heroImage: 
   src: like-blocks.jpg
   alt: Wooden blocks spelling out the word "LIKE"
@@ -21,7 +22,7 @@ Webmention is an [open web standard](https://www.w3.org/TR/webmention/) which is
 
 ## Implementation
 
-Here, I will go through the steps I took to implement Webmention support on my Astro site. 
+Here, I will go through the steps I took to implement Webmention support on my Astro site.
 
 ### Add Webmention Endpoint
 
@@ -49,13 +50,13 @@ It would be amazing if we could automatically receive Webmentions from the socia
 
 I set up Bridgy to connect my site to **Reddit**, **Mastodon** and **Bluesky**, so that I can receive Webmentions for interactions happening on those platforms.
 
-Back on the webmention.io dashboard, we can view the recent Webmentions that we have received. 
+Back on the webmention.io dashboard, we can view the recent Webmentions that we have received.
 
 ![Webmention.io dashboard showing recent Webmentions](webmention-io-recent.png)
 
 ### Querying the Webmention.io API
 
-Webmention.io provides an [API](https://github.com/aaronpk/webmention.io#api) that allows us to query the Webmentions we have received through the service. This is useful as we can use this API to fetch the comments and likes and display them on our site. 
+Webmention.io provides an [API](https://github.com/aaronpk/webmention.io#api) that allows us to query the Webmentions we have received through the service. This is useful as we can use this API to fetch the comments and likes and display them on our site.
 
 We can use the [cURL](https://curl.se/) command line utility to test out the API and see what kind of data we get back:
 
@@ -102,7 +103,6 @@ You would need to replace the `target` parameter with the URL of the page on you
 We can parse then this JSON response in our site code and use it to display the Webmentions on our pages. This part is up to you and how you want to display the Webmentions. The API is publicly accessible, so you could fetch the Webmentions client-side and render them using JavaScript.
 
 In my case, I am using Astro's server-side rendering capabilities to fetch the Webmentions from the API and render them on the page when it is requested. You should hopefully be able to see the reactions at the bottom of this post! If you're interested in how I implemented this, you can check out the [source code on GitHub](https://github.com/frasermclean/personal-site/blob/e60c07b46a3e24653bb8e97bca307e5ba3b9ae75/src/components/post-view/PostReactions.astro).
-
 
 ## Conclusion
 

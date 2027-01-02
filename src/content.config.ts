@@ -10,6 +10,7 @@ const posts = defineCollection({
       title: z.string(),
       description: z.string(),
       publishDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
       heroImage: z.object({
         src: image(),
         alt: z.string()

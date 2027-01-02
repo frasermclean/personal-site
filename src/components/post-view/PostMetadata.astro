@@ -11,19 +11,14 @@ interface Props {
   title: string;
   description: string;
   publishDate: Date;
-  updatedDate?: string;
+  updatedDate?: Date;
   readingTime?: string;
 }
 
 const { class: className, title, description, publishDate, updatedDate, readingTime } = Astro.props as Props;
 
-const updatedDateAsDate = updatedDate ? new Date(updatedDate) : null;
-const showUpdatedDate =
-  updatedDateAsDate &&
-  (() => {
-    const hoursDiff = (updatedDateAsDate.getTime() - publishDate.getTime()) / (1000 * 60 * 60);
-    return hoursDiff >= 24;
-  })();
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const showUpdatedDate = updatedDate && updatedDate.getTime() - publishDate.getTime() >= DAY_IN_MS;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -36,9 +31,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <p class="p-summary text-lg text-muted-foreground md:text-xl">{description}</p>
   </hgroup>
 
-  <div
-    class="space-2 md:space-4 flex w-full flex-col items-center justify-center gap-4 text-sm text-muted-foreground/80 sm:flex-row"
-  >
+  <div class="space-2 md:space-4 flex w-full flex-col items-center justify-center gap-4 text-sm text-muted-foreground/80 sm:flex-row">
     <div aria-label="Published on">
       <CalendarIcon
         width={20}
@@ -61,34 +54,30 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
       Fraser McLean
     </a>
 
-    {
-      showUpdatedDate && (
-        <div aria-label="Last updated on">
-          <PencilCheckIcon
-            width={20}
-            height={20}
-            class="mr-2 inline-block text-muted-foreground"
-            stroke-width={1}
-            aria-hidden="true"
-          />
-          <FormattedDate date={updatedDateAsDate} class="dt-updated" />
-        </div>
-      )
-    }
+    {showUpdatedDate && (
+      <div aria-label="Last updated on">
+        <PencilCheckIcon
+          width={20}
+          height={20}
+          class="mr-2 inline-block text-muted-foreground"
+          stroke-width={1}
+          aria-hidden="true"
+        />
+        <FormattedDate date={updatedDate} class="dt-updated" />
+      </div>
+    )}
 
-    {
-      readingTime && (
-        <div aria-label="Estimated reading time">
-          <ClockIcon
-            width={20}
-            height={20}
-            class="mr-2 inline-block text-muted-foreground"
-            stroke-width={1}
-            aria-hidden="true"
-          />
-          <span>{readingTime}</span>
-        </div>
-      )
-    }
+    {readingTime && (
+      <div aria-label="Estimated reading time">
+        <ClockIcon
+          width={20}
+          height={20}
+          class="mr-2 inline-block text-muted-foreground"
+          stroke-width={1}
+          aria-hidden="true"
+        />
+        <span>{readingTime}</span>
+      </div>
+    )}
   </div>
 </section>

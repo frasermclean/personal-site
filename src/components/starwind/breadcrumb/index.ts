@@ -1,10 +1,10 @@
-import Breadcrumb from "./Breadcrumb.astro";
-import BreadcrumbEllipsis, { breadcrumbEllipsis } from "./BreadcrumbEllipsis.astro";
-import BreadcrumbItem, { breadcrumbItem } from "./BreadcrumbItem.astro";
-import BreadcrumbLink, { breadcrumbLink } from "./BreadcrumbLink.astro";
-import BreadcrumbList, { breadcrumbList } from "./BreadcrumbList.astro";
-import BreadcrumbPage, { breadcrumbPage } from "./BreadcrumbPage.astro";
-import BreadcrumbSeparator, { breadcrumbSeparator } from "./BreadcrumbSeparator.astro";
+import Breadcrumb from './Breadcrumb.astro';
+import BreadcrumbEllipsis, { breadcrumbEllipsis } from './BreadcrumbEllipsis.astro';
+import BreadcrumbItem, { breadcrumbItem } from './BreadcrumbItem.astro';
+import BreadcrumbLink, { breadcrumbLink } from './BreadcrumbLink.astro';
+import BreadcrumbList, { breadcrumbList } from './BreadcrumbList.astro';
+import BreadcrumbPage, { breadcrumbPage } from './BreadcrumbPage.astro';
+import BreadcrumbSeparator, { breadcrumbSeparator } from './BreadcrumbSeparator.astro';
 
 const BreadcrumbVariants = {
   breadcrumbEllipsis,
@@ -12,7 +12,7 @@ const BreadcrumbVariants = {
   breadcrumbLink,
   breadcrumbList,
   breadcrumbPage,
-  breadcrumbSeparator,
+  breadcrumbSeparator
 };
 
 export {
@@ -23,7 +23,7 @@ export {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-  BreadcrumbVariants,
+  BreadcrumbVariants
 };
 
 export default {
@@ -33,5 +33,5 @@ export default {
   Item: BreadcrumbItem,
   Link: BreadcrumbLink,
   Separator: BreadcrumbSeparator,
-  Page: BreadcrumbPage,
+  Page: BreadcrumbPage
 };

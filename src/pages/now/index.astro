@@ -23,27 +23,21 @@ const lastUpdated = (current?.updatedAt ?? current?.createdAt)?.toLocaleDateStri
 ---
 
 <BaseLayout {title} {description}>
-  <HeroSection
-    {title}
-    {subtitle}
-    primaryCta={user?.isOwner ? { label: 'Edit', href: NOW_EDIT_PATH } : undefined}
-  />
+  <HeroSection {title} {subtitle} primaryCta={user?.isOwner ? { label: 'Edit', href: NOW_EDIT_PATH } : undefined} />
 
   <div class="mx-auto flex max-w-4xl flex-col gap-8">
     <section>
-      {
-        currentHtml ? (
-          <>
-            <Prose class="w-full max-w-none">
-              <Fragment set:html={currentHtml} />
-            </Prose>
+      {currentHtml ? (
+        <>
+          <Prose class="w-full max-w-none">
+            <Fragment set:html={currentHtml} />
+          </Prose>
 
-            {lastUpdated && <p class="mt-4 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>}
-          </>
-        ) : (
-          <p class="text-lg text-muted-foreground">Nothing posted yet.</p>
-        )
-      }
+          {lastUpdated && <p class="mt-4 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>}
+        </>
+      ) : (
+        <p class="text-lg text-muted-foreground">Nothing posted yet.</p>
+      )}
     </section>
   </div>
 </BaseLayout>
