@@ -12,7 +12,7 @@ Fraser McLean's personal website: an Astro site (SSR, `output: 'server'`) deploy
 - Requires a `.env` file at the repo root — see `README.md` for the full variable list (Resend, Turnstile, GitHub OAuth, Umami analytics). Turnstile test keys always pass validation.
 - Run `pnpm db:migrate` after pulling new files from `migrations/` to apply database schema changes
 - The local D1 database lives under `.wrangler/state/v3/d1`
-- Optional backend services (Umami analytics, Comentario comments, Postgres, Redis) run via Docker Compose in `backend/` (`docker compose up -d` from that directory) — see `backend/README.md`
+- Optional backend services (Umami analytics, Postgres, Redis) run via Docker Compose in `backend/` (`docker compose up -d` from that directory) — see `backend/README.md`
 
 ## Key Commands
 
