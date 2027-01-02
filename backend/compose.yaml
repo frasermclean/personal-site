@@ -11,9 +11,6 @@ services:
       UMAMI_DB_USER: ${UMAMI_DB_USER}
       UMAMI_DB_PASSWORD: ${UMAMI_DB_PASSWORD}
       UMAMI_DB_NAME: ${UMAMI_DB_NAME}
-      COMENTARIO_DB_USER: ${COMENTARIO_DB_USER}
-      COMENTARIO_DB_PASSWORD: ${COMENTARIO_DB_PASSWORD}
-      COMENTARIO_DB_NAME: ${COMENTARIO_DB_NAME}
     volumes:
       - database-data:/var/lib/postgresql/data
       - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
