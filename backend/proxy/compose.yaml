@@ -1,0 +1,49 @@
+# Traefik reverse proxy for the production server.
+# Routes traffic to any container that is on the `proxy` network and has the label `traefik.enable=true`.
+# Needs the variables listed in .env.example.
+name: proxy
+
+services:
+  traefik:
+    image: traefik:v3.7
+    container_name: traefik # the server's logrotate config signals the container by this name
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+    networks:
+      - proxy
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro # restart the container after changing this file
+      - acme:/acme
+      - /var/log/traefik:/var/log/traefik
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ['CMD', 'traefik', 'healthcheck']
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      CLOUDFLARE_DNS_API_TOKEN: ${CLOUDFLARE_DNS_API_TOKEN:?}
+    # Dashboard, limited to certain IP addresses and protected by a password
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.traefik.rule=Host(`traefik.${DOMAIN:?}`)
+      - traefik.http.routers.traefik.service=api@internal
+      - traefik.http.routers.traefik.middlewares=dashboard-ips,dashboard-auth
+      - traefik.http.middlewares.dashboard-ips.ipallowlist.sourcerange=${DASHBOARD_ALLOWED_IPS:?}
+      - traefik.http.middlewares.dashboard-ips.ipallowlist.ipstrategy.depth=1 # the client address from Cloudflare
+      - traefik.http.middlewares.dashboard-auth.basicauth.users=${DASHBOARD_USERS:?}
+
+# Shared with the services that Traefik routes to. Create it once with `docker network create proxy`.
+networks:
+  proxy:
+    name: proxy
+    external: true
+
+# Holds the certificates. Create it once with `docker volume create traefik-acme`.
+# It is external so that removing the project can't delete them.
+volumes:
+  acme:
+    name: traefik-acme
+    external: true
